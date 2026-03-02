@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contributive Heritage License (CHL) v1.3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink:       #0f1217;
+    --paper:     #f7f4ef;
+    --cream:     #ede9e2;
+    --rule:      #c8c0b4;
+    --accent:    #1a472a;
+    --accent2:   #2d6a4f;
+    --gold:      #b07d2e;
+    --gold-lt:   #e8c97a;
+    --red:       #8b2020;
+    --mono-bg:   #1a1d23;
+    --mono-text: #a8d5b5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+  }
+
+  /* ── MASTHEAD ───────────────────────────────── */
+  .masthead {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 2rem;
+    border-bottom: 3px solid var(--gold);
+  }
+  .masthead-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    gap: 1rem;
+  }
+  .masthead-logo {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--gold-lt);
+    text-decoration: none;
+  }
+  .masthead-nav { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .masthead-nav a {
+    color: #c8c0b4;
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color .2s;
+  }
+  .masthead-nav a:hover { color: var(--gold-lt); }
+
+  /* ── HERO ───────────────────────────────────── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: 'CHL';
+    position: absolute;
+    right: -1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(120px, 20vw, 280px);
+    font-weight: 900;
+    color: rgba(255,255,255,0.03);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    margin-bottom: 1.25rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 0.4rem;
+    color: #fff;
+  }
+  .hero-version {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--gold-lt);
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.06em;
+  }
+  .hero-desc {
+    font-size: 1.15rem;
+    color: #b0aba4;
+    max-width: 620px;
+    line-height: 1.7;
+    font-weight: 300;
+    font-style: italic;
+  }
+  .hero-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.4rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+  }
+  .btn-primary:hover { background: var(--gold-lt); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--paper);
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+  .btn-ghost:hover { border-color: var(--gold-lt); color: var(--gold-lt); }
+
+  /* ── RULE STRIP ─────────────────────────────── */
+  .rule-strip {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.9rem 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+  .rule-strip span { opacity: 0.5; margin: 0 1rem; }
+
+  /* ── SECTIONS ───────────────────────────────── */
+  section { padding: 4rem 2rem; }
+  .section-inner { max-width: 960px; margin: 0 auto; }
+  section + section { border-top: 1px solid var(--rule); }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    color: var(--ink);
+  }
+
+  /* ── PLAIN ENGLISH ──────────────────────────── */
+  .plain-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .plain-card {
+    background: var(--cream);
+    border-left: 3px solid var(--accent);
+    padding: 1.4rem 1.6rem;
+  }
+  .plain-card.warn { border-left-color: var(--red); }
+  .plain-card.note { border-left-color: var(--gold); }
+  .plain-card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+    line-height: 1;
+  }
+  .plain-card h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .plain-card p {
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: #3a3530;
+  }
+
+  /* ── TREE DIAGRAM ───────────────────────────── */
+  .tree-box {
+    background: var(--mono-bg);
+    color: var(--mono-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem;
+    line-height: 1.9;
+    padding: 2rem 2.5rem;
+    margin-top: 2rem;
+    overflow-x: auto;
+  }
+  .tree-box .comment { color: #5a6a5a; }
+  .tree-box .root { color: var(--gold-lt); font-weight: 600; }
+  .tree-box .you { color: #7ec8e3; font-weight: 600; }
+  .tree-box .arrow { color: #888; }
+
+  /* ── FULL LICENSE ───────────────────────────── */
+  #license { background: var(--cream); }
+  .license-text {
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: 3rem 3.5rem;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    max-height: 680px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #1a1a1a;
+    scroll-padding: 1rem;
+  }
+  .license-text::-webkit-scrollbar { width: 6px; }
+  .license-text::-webkit-scrollbar-track { background: var(--cream); }
+  .license-text::-webkit-scrollbar-thumb { background: var(--rule); }
+  .expand-btn {
+    margin-top: 0.75rem;
+    background: none;
+    border: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    color: #666;
+    transition: all .2s;
+  }
+  .expand-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── DOWNLOADS ──────────────────────────────── */
+  .download-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .download-card {
+    border: 1px solid var(--rule);
+    padding: 1.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    transition: border-color .2s;
+  }
+  .download-card:hover { border-color: var(--accent); }
+  .download-card-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--ink);
+    color: var(--gold-lt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .download-card h3 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .download-card p {
+    font-size: 0.85rem;
+    color: #555;
+    flex: 1;
+    line-height: 1.6;
+  }
+  .btn-download {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: background .2s;
+    display: block;
+    width: 100%;
+    text-decoration: none;
+  }
+  .btn-download:hover { background: var(--accent2); }
+
+  /* ── README BADGES ──────────────────────────── */
+  .badge-section { background: var(--ink); color: var(--paper); }
+  .badge-section h2 { color: #fff; }
+  .badge-section .section-label { color: var(--gold-lt); }
+  .badge-section p { color: #b0aba4; font-weight: 300; font-style: italic; }
+
+  .badge-preview {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin: 1.5rem 0 1rem;
+    align-items: center;
+  }
+  .badge-img {
+    height: 22px;
+    display: flex;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    font-weight: 600;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .badge-left {
+    background: #555;
+    color: #fff;
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.04em;
+  }
+  .badge-right {
+    background: var(--accent2);
+    color: #fff;
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.04em;
+  }
+  .badge-right-gold {
+    background: var(--gold);
+    color: var(--ink);
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.04em;
+  }
+
+  .code-block {
+    background: var(--mono-bg);
+    color: var(--mono-text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    line-height: 1.7;
+    padding: 1.4rem 1.8rem;
+    position: relative;
+    margin-top: 0.5rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .copy-btn {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.8rem;
+    background: rgba(255,255,255,0.08);
+    border: none;
+    color: #888;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .copy-btn:hover { background: rgba(255,255,255,0.15); color: var(--gold-lt); }
+  .copy-btn.copied { color: #7ec8e3; }
+
+  .badge-row {
+    margin-bottom: 2.5rem;
+  }
+  .badge-row-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #666;
+    margin-bottom: 0.6rem;
+  }
+  .badge-section .badge-row-label { color: #555; }
+
+  /* ── FOOTER ─────────────────────────────────── */
+  footer {
+    background: #0a0c0f;
+    color: #555;
+    padding: 2.5rem 2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    line-height: 2;
+  }
+  footer a { color: #888; text-decoration: none; }
+  footer a:hover { color: var(--gold-lt); }
+  .footer-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 600px) {
+    .license-text { padding: 1.5rem; font-size: 0.78rem; }
+    .masthead-nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- MASTHEAD -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <a class="masthead-logo" href="#">CHL v1.3</a>
+    <nav class="masthead-nav">
+      <a href="#plain-english">Plain English</a>
+      <a href="#how-the-tree-works">The Tree</a>
+      <a href="#license">Full Text</a>
+      <a href="#downloads">Downloads</a>
+      <a href="#readme">README Badges</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">Open Source · Revenue Sharing · Heritage Chain</p>
+    <h1>Contributive Heritage<br>License</h1>
+    <p class="hero-version">Version 1.3 &nbsp;·&nbsp; SPDX: LicenseRef-CHL-1.3</p>
+    <p class="hero-desc">A free and open source license that keeps software open forever — and ensures everyone who built the foundations gets a share when someone makes money downstream.</p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" onclick="downloadLicense()">⬇ Download LICENSE</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('license').scrollIntoView({behavior:'smooth'})">Read Full Text</button>
+    </div>
+  </div>
+</section>
+
+<div class="rule-strip">
+  Built on AGPL-3.0 <span>·</span> Copyleft preserved <span>·</span> Network use = distribution <span>·</span> Revenue sharing optional <span>·</span> No all-or-nothing rule
+</div>
+
+<!-- PLAIN ENGLISH -->
+<section id="plain-english">
+  <div class="section-inner">
+    <p class="section-label">§ Plain English Summary</p>
+    <h2>What this license actually means</h2>
+    <p style="max-width:680px; font-style:italic; color:#555;">This is not legal advice. The section below is a human-readable summary to help you understand the spirit of the license. The full legal text governs in all cases.</p>
+
+    <div class="plain-grid">
+      <div class="plain-card">
+        <div class="plain-card-icon">🌿</div>
+        <h3>The code stays open. Always.</h3>
+        <p>If you use this code, anything you build with it must also be open source under this same license. You can't take it, make it proprietary, and sell it without releasing your source. No exceptions, no workarounds.</p>
+      </div>
+      <div class="plain-card">
+        <div class="plain-card-icon">💸</div>
+        <h3>Making money? Pay it upward.</h3>
+        <p>If you commercialize a fork of this project, 1% of your net revenue goes to the contributors who built everything above you in the family tree — right up to the root project. Think of it as a heritage royalty.</p>
+      </div>
+      <div class="plain-card">
+        <div class="plain-card-icon">🙋</div>
+        <h3>Payments are opt-in.</h3>
+        <p>No contributor is forced to receive money. Anyone can file an opt-out and simply say "I don't want a cut." If they do, their share just disappears — nobody else loses out because of their decision.</p>
+      </div>
+      <div class="plain-card">
+        <div class="plain-card-icon">🌐</div>
+        <h3>Hosting a website with it? Same rules.</h3>
+        <p>Running the code on a server so others can use it over the internet (like a SaaS app) counts as distribution. You still have to share your source code and, if you're charging for it, pay the heritage share.</p>
+      </div>
+      <div class="plain-card warn">
+        <div class="plain-card-icon">🚫</div>
+        <h3>No sneaky workarounds.</h3>
+        <p>You can't hide behind a shell company, a subsidiary, or a rebranded product to dodge these rules. The license explicitly closes those doors. Violation gives you a 90-day window to fix it before rights terminate.</p>
+      </div>
+      <div class="plain-card note">
+        <div class="plain-card-icon">🌱</div>
+        <h3>Forks that add real value get paid too.</h3>
+        <p>If you fork this and make a genuinely significant improvement (5%+ of the codebase, or major new features), you can register as a contributor — then <em>your</em> downstream forks pay you the same way.</p>
+      </div>
+      <div class="plain-card">
+        <div class="plain-card-icon">⚖️</div>
+        <h3>1% of net — not gross.</h3>
+        <p>The revenue share is calculated after deducting payment processing fees, taxes, and refunds. It only kicks in once you earn more than $500 in a quarter from this software. Small projects stay burden-free.</p>
+      </div>
+      <div class="plain-card">
+        <div class="plain-card-icon">🏔️</div>
+        <h3>The root project owes nothing.</h3>
+        <p>Whoever started the original project at the top of the tree doesn't owe money upward — there's nobody above them. They only receive (if they want to). Money flows up the tree, never down.</p>
+      </div>
+      <div class="plain-card note">
+        <div class="plain-card-icon">📄</div>
+        <h3>One compliance file. That's it.</h3>
+        <p>All your legal metadata — contributors, acceptance status, opt-outs, revenue records — lives in a single <code style="font-family:monospace;font-size:0.85em;">CHL-COMPLIANCE.json</code> file in your project root. No mountain of paperwork.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW THE TREE WORKS -->
+<section id="how-the-tree-works" style="background: var(--cream);">
+  <div class="section-inner">
+    <p class="section-label">§ Heritage Chain</p>
+    <h2>How the payment tree works</h2>
+    <p style="max-width:680px;">Every CHL project sits somewhere in a family tree of forks. When someone makes money, they pay everyone <em>above</em> them in the tree. The original project at the top owes nothing — it only receives. Opted-out nodes are skipped cleanly.</p>
+
+    <div class="tree-box">
+<span class="comment"># Heritage Chain — money flows ↑ upward toward root, never ↓ downward</span>
+
+<span class="root">◆ Vapour (Root Project)</span>          <span class="comment">← owns nothing upstream. receives shares from all below.</span>
+  └─ Fork A
+       └─ Fork B  <span class="comment">[opted out]</span>         <span class="comment">← skipped. doesn't pay or receive.</span>
+            └─ Fork C
+                 └─ <span class="you">Fork D (Monetizing Party)</span>   <span class="comment">← generating revenue</span>
+
+<span class="comment"># Fork D pays 1% of net quarterly revenue to:</span>
+<span class="arrow">  →</span> Fork C contributors       <span class="comment">(all accepting)</span>
+<span class="arrow">  →</span> Fork B contributors       <span class="comment">(SKIPPED — opted out)</span>
+<span class="arrow">  →</span> Fork A contributors       <span class="comment">(all accepting)</span>
+<span class="arrow">  →</span> Vapour / Root contributors <span class="comment">(if accepting — root contributor may also opt out)</span>
+
+<span class="comment"># Share per contributor:</span>
+  Individual Share = (Net Revenue × 1%) ÷ (number of accepting contributors above Fork D)
+
+<span class="comment"># If a contributor doesn't respond or opts out:</span>
+  Their share is redistributed to the remaining accepting contributors.
+  No single person can block everyone else's payout.
+    </div>
+  </div>
+</section>
+
+<!-- FULL LICENSE TEXT -->
+<section id="license">
+  <div class="section-inner">
+    <p class="section-label">§ Legal Text</p>
+    <h2>Contributive Heritage License v1.3 — Full Text</h2>
+    <div class="license-text" id="licenseText">CONTRIBUTIVE HERITAGE LICENSE
+(CHL)
+
+Version 1.3
+
+Copyright (C) [YEAR] [ORIGINAL AUTHOR]
+
+Everyone is permitted to copy and distribute verbatim copies of this license
+document, but changing it is not allowed.
+
+SPDX-License-Identifier: LicenseRef-CHL-1.3
+
+───────────────────────────────────────────────────────────────────────────────
+PREAMBLE
+───────────────────────────────────────────────────────────────────────────────
+
+This Contributive Heritage License ("CHL") v1.3 builds on the GNU Affero
+General Public License Version 3 (AGPL-3.0) and adds a heritage revenue-
+sharing mechanism so that every project and contributor in the Heritage Chain
+above a commercializing fork receives a proportional share of Revenue generated
+downstream.
+
+Version 1.3 addresses the following concerns raised about prior versions:
+
+  Compliance burden: Tiered thresholds, a single merged metadata file, and
+  documented safe-harbor procedures replace the prior multi-file,
+  unlimited-effort search obligation.
+
+  Adoption friction: Revenue sharing is calculated on Net Revenue rather than
+  gross revenue, with a de minimis threshold and a cure-before-termination rule
+  replacing automatic forfeiture.
+
+  Attribution difficulty: A safe-harbor apportionment method is available for
+  bundled products; subsidiary liability is capped and scoped.
+
+  Legal rigidity: Section 2 (Open Source Obligation) is severable with a
+  specified fallback; international dispute resolution options are expanded.
+
+  Downstream incentive gap: Forks that make Substantial Improvements may
+  register as Upstream Contributors, becoming eligible to receive revenue shares
+  from their own downstream Monetizing Parties.
+
+The Heritage Chain is modelled as a tree. The Root Project owes nothing to
+anyone. All payment flows UPWARD toward the root, not downward. Every
+Monetizing Party pays a share to all Verified Contributors at every level above
+them in the Heritage Chain, from their immediate upstream parent all the way to
+the Root Project.
+
+Participation in revenue sharing is voluntary; contributors may opt out at any
+time.
+
+───────────────────────────────────────────────────────────────────────────────
+TERMS AND CONDITIONS
+───────────────────────────────────────────────────────────────────────────────
+
+
+0. DEFINITIONS
+
+"This License" means CHL v1.3, incorporating AGPL-3.0 by reference plus the
+provisions herein.
+
+"The Program" means any copyrightable work licensed under this License.
+
+"You" means each licensee.
+
+"Root Project" means the original Program at the topmost level of the Heritage
+Chain. The Root Project has no upstream payment obligations.
+
+"Upstream Project" means any ancestor in the Heritage Chain above the current
+work.
+
+"Heritage Chain" means the Root Project and all identifiable Upstream Projects
+forming a continuous lineage of derivation.
+
+"Verified Contributor" means any individual or organization who has made
+substantive contributions to the Root Project or any Upstream Project, as
+evidenced by commit history, copyright notices, or explicit attribution.
+
+"Substantial Improvement" means an addition to a Derivative Work that (a) adds
+materially new functionality not present in any Upstream Project, (b) comprises
+at least five percent (5%) of the codebase by meaningful lines of code, or (c)
+is designated as a Substantial Improvement by written agreement of existing
+Accepting Contributors in the Heritage Chain. Cosmetic changes, reformatting,
+and dependency updates do not qualify.
+
+"Registered Fork Contributor" means the author of a Derivative Work who has
+(a) made a Substantial Improvement and (b) registered that improvement in the
+public Heritage Chain Registry under Section 3.7.
+
+"Monetizing Party" means any licensee who generates Revenue from the Program
+or a Derivative Work.
+
+"Net Revenue" means gross receipts attributable to the Program or Derivative
+Work, less: (a) documented third-party payment-processing fees actually paid;
+(b) sales taxes, VAT, and equivalent taxes collected and remitted to government
+authorities; (c) documented refunds and chargebacks. No other deductions are
+permitted.
+
+"Revenue" means Net Revenue as defined above.
+
+"Attributable Revenue" means Revenue determined to be attributable to the
+Program or Derivative Work under Section 3.5.
+
+"Commercial Use" means any use resulting in Revenue, including Network Use.
+
+"Derivative Work" means any modification, enhancement, fork, or derivative of
+the Program.
+
+"Network Use" means making the Program or Derivative Work available to third
+parties over a computer network, including SaaS, PaaS, API, and hosted
+deployments.
+
+"Corresponding Source" means all source code needed to generate, install, and
+run the Program or Derivative Work, including build scripts and server-side
+application code used in Network Use.
+
+"Accepting Contributor" means a Verified Contributor or Registered Fork
+Contributor who has provided explicit written acceptance per Section 4.5 and
+has not filed an Opt-Out Declaration under Section 4.6.
+
+"Opt-Out Declaration" means a written notice filed under Section 4.6.
+
+"De Minimis Threshold" means five hundred US dollars (USD $500) of Attributable
+Revenue in a calendar quarter.
+
+"CHL Compliance File" means the single machine-readable CHL-COMPLIANCE.json
+file described in Section 6.1.
+
+
+1. AGPL-3.0 FOUNDATION
+
+All provisions of AGPL-3.0 are incorporated herein by reference and apply in
+full, including: source code availability; rights to modify and create
+Derivative Works; copyleft (all Derivative Works must be licensed under CHL);
+network interaction clause (Network Use triggers source availability); warranty
+disclaimers; patent provisions; and termination conditions.
+
+
+2. OPEN SOURCE REQUIREMENT
+
+2.1 Absolute Open Source Obligation
+
+The Program and all Derivative Works must remain open source under CHL at all
+times and in all forms. This obligation cannot be waived by contract, payment,
+settlement, or any other instrument.
+
+2.2 Network Services Are Distribution
+
+Deploying the Program or a Derivative Work for Network Use constitutes
+"distribution" for all purposes under this License and triggers all source
+availability, licensing, and revenue-sharing obligations.
+
+2.3 No Dual Licensing
+
+You may not offer proprietary, closed-source, or non-CHL versions of the
+Program or Derivative Works. Once any version is released under CHL, all future
+versions and Derivative Works must remain under CHL.
+
+2.4 No Technological Restrictions
+
+You may not impose DRM, license-key enforcement, obfuscation, or any technical
+measure that restricts users from exercising rights granted by this License.
+
+2.5 Employment Agreements and EULAs — Scope Clarification
+
+This License renders unenforceable only those provisions of other agreements
+that directly restrict a party's exercise of rights expressly granted by this
+License. Provisions addressing matters unrelated to granted rights remain fully
+enforceable.
+
+2.6 Anti-Circumvention
+
+You may not use corporate structures, subsidiaries, copyright assignment, or
+any other legal mechanism to circumvent the obligations of this License.
+
+2.7 Severability of Open Source Obligation
+
+If a court holds any specific sub-provision of Section 2 invalid, that sub-
+provision shall be reformed or severed; remaining sub-provisions continue in
+full force. If a court holds all of Section 2 invalid in a particular
+jurisdiction: (a) You may continue to use the Program under AGPL-3.0 alone,
+but (b) all revenue-sharing rights and obligations are suspended in that
+jurisdiction until a valid open-source requirement can be enforced.
+
+2.8 Violation Consequences
+
+Violation of Section 2 triggers the cure period under Section 12.1 before any
+rights are terminated.
+
+
+3. REVENUE-SHARING MECHANISM
+
+3.1 Mandatory Revenue Sharing — Pay Upward
+
+When a Monetizing Party's Attributable Revenue exceeds the De Minimis Threshold
+in a calendar quarter, they must distribute a revenue share to all Accepting
+Contributors at every level above them in the Heritage Chain. THE ROOT PROJECT
+OWES NO REVENUE SHARES TO ANYONE.
+
+3.2 Downstream Forks Excluded — Except Registered Fork Contributors
+
+A Monetizing Party does not pay revenue shares to any project or contributor
+below them in the Heritage Chain, except that Registered Fork Contributors
+(Section 3.7) are eligible to receive shares from their own downstream
+Monetizing Parties.
+
+3.3 Default Sharing Percentage
+
+The default sharing percentage is ONE PERCENT (1%) of Attributable Revenue per
+quarter, unless modified by mutual written agreement of all Accepting
+Contributors in the Heritage Chain.
+
+3.4 Distribution Formula
+
+  Individual Share = (Attributable Revenue × 1%) / (Total Accepting Contributors above this project)
+
+Opted-out and non-participating contributors are excluded from the denominator.
+
+3.5 Attribution of Revenue for Bundled Products
+
+  Method A — Direct Attribution: identify specific revenue streams directly
+  generated by the component.
+
+  Method B — Safe Harbor Apportionment: multiply total product Revenue by the
+  ratio of (lines of code in the CHL component) to (total lines of code),
+  excluding auto-generated code, tests, and third-party libraries. Good-faith
+  application with documented inputs creates a safe harbor against liability.
+
+  Method C — Negotiated Rate: a fixed amount or percentage negotiated in
+  writing with a supermajority (two-thirds) of Accepting Contributors, reviewed
+  annually.
+
+3.6 Subsidiary and Affiliate Revenue
+
+Revenue of a subsidiary or affiliate is included only if: (a) the subsidiary
+directly uses the Program to generate that revenue; and (b) the Monetizing
+Party controls or consolidates the subsidiary's financial statements.
+
+3.7 Registered Fork Contributor
+
+A contributor who has made a Substantial Improvement may register by:
+(a) submitting a written registration to the Heritage Chain Registry;
+(b) providing explicit acceptance per Section 4.5; and
+(c) having the registration confirmed by at least one existing Accepting
+Contributor, or, failing such confirmation within sixty (60) days, by
+uncontested publication in the Registry.
+
+3.8 Distribution Schedule
+
+Distributions must be made quarterly, within forty-five (45) days after the
+close of each calendar quarter in which Attributable Revenue exceeds the De
+Minimis Threshold.
+
+3.9 Record Keeping
+
+The Monetizing Party shall maintain complete, accurate records for no fewer
+than seven (7) years, available for audit by any Accepting Contributor within
+thirty (30) days of written request.
+
+
+4. OPT-OUT, INDIVIDUAL FORFEITURE, AND ACCEPTANCE
+
+4.1 Voluntary Participation
+
+Participation in revenue sharing is entirely voluntary. Any Verified Contributor
+may file an Opt-Out Declaration at any time.
+
+4.2 Opt-Out Does Not Break the Chain
+
+An opted-out contributor's position is skipped for revenue-sharing purposes
+only. Downstream forks still owe shares to all Accepting Contributors above the
+opted-out contributor.
+
+4.3 No All-or-Nothing Rule
+
+THIS LICENSE CONTAINS NO ALL-OR-NOTHING PROVISION. Only a non-accepting
+contributor's own share is affected. No single contributor's refusal or
+non-response can block distributions owed to others.
+
+4.4 Default Status
+
+A contributor who has neither accepted nor opted out is "non-participating" and
+receives no distributions.
+
+4.5 Acceptance Mechanism
+
+Acceptance must be: (a) in writing with a verifiable timestamp; (b) explicitly
+referencing the Program by name and "CHL v1.3"; (c) retained by the Monetizing
+Party; and (d) available to any Accepting Contributor upon request.
+
+4.6 Opt-Out Declaration
+
+A contributor files a written declaration identifying themselves, the Program(s),
+the scope of opt-out, and duration. Revocation takes effect for distributions
+in the quarter following receipt of notice.
+
+
+5. HERITAGE CHAIN TREE — STRUCTURE AND OBLIGATIONS
+
+5.1 Tree Model
+
+  Root: Owes nothing. Receives shares from all downstream Monetizing Parties
+  subject to any Opt-Out Declaration filed by Root contributors.
+
+  Branches: Each branch pays all Accepting Contributors above it, up to and
+  including the Root.
+
+  Registered Fork Contributors: Eligible to receive shares from all Monetizing
+  Parties at or below their level.
+
+5.2 Multiple Upstream Projects
+
+Where a Derivative Work merges code from multiple Upstream Projects, all
+Accepting Contributors across all merged upstream branches are included.
+
+
+6. COMPLIANCE — SIMPLIFIED METADATA AND SAFE HARBOR SEARCH
+
+6.1 Single Compliance File
+
+Every distribution or Network Use deployment must include a CHL-COMPLIANCE.json
+file at the project root containing: (a) license version; (b) Root Project
+identifier; (c) Heritage Chain entries with contributor names, verification
+method, and status; (d) Monetizing Party contact (if applicable); (e) for
+Network Use: URL to Corresponding Source.
+
+6.2 Per-File Notice
+
+  SPDX-License-Identifier: LicenseRef-CHL-1.3
+  Copyright (C) [YEAR] [AUTHOR]
+  Source: [URL]
+
+6.3 Safe Harbor Search Procedure
+
+The obligation to identify Verified Contributors is satisfied if the Monetizing
+Party documents: (a) commit log query of all public repositories; (b) outreach
+to all discoverable contributors with a 30-day retry; (c) public notice in the
+project's primary community channel for 60 days; and (d) documentation in
+CHL-COMPLIANCE.json.
+
+6.4 Automatic Tooling
+
+The maintainers shall endeavor to maintain open-source tooling for automated
+CHL-COMPLIANCE.json generation. Use of such tooling creates a rebuttable
+presumption of compliance.
+
+
+7. DISPUTE RESOLUTION AND ADMINISTRATION
+
+7.1 Heritage Chain Registry
+
+The Monetizing Party must maintain a public registry containing the information
+in CHL-COMPLIANCE.json.
+
+7.2 Notification Requirements
+
+Upon initiating Commercial Use, notify all identified Verified Contributors
+within thirty (30) days.
+
+7.3 Disputes
+
+(1) Good-faith negotiation for at least 30 days; (2) mediation by a mutually-
+agreed neutral party; (3) binding arbitration under JAMS, ICC, or equivalent
+rules with NY Convention enforcement.
+
+
+8. MODIFICATION AND DERIVATIVE WORKS
+
+8.1 Copyleft Preservation
+
+All Derivative Works must be licensed under CHL v1.3 or a later version.
+
+8.2 License Propagation
+
+Distribution of any Derivative Work requires: full CHL v1.3 text or URL; all
+copyright notices; updated CHL-COMPLIANCE.json; and a notice of modifications.
+
+8.3 No Detachment from Heritage Chain
+
+You may not remove any Upstream Project from the Heritage Chain.
+
+
+9. PATENT GRANT
+
+Each contributor grants a perpetual, worldwide, non-exclusive, royalty-free,
+irrevocable patent license for patent claims necessarily infringed by their
+contribution. Patent litigation against the Program terminates this grant.
+
+
+10. NO ADDITIONAL RESTRICTIONS
+
+You may not impose restrictions beyond this License on the exercise of granted
+rights.
+
+
+11. WARRANTIES AND DISCLAIMERS
+
+THE PROGRAM IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND. IN NO EVENT SHALL
+ANY CONTRIBUTOR BE LIABLE FOR ANY CLAIM OR DAMAGES ARISING FROM THE PROGRAM.
+
+
+12. TERMINATION — CURE BEFORE TERMINATION
+
+12.1 Cure Period
+
+Rights do NOT terminate automatically. Upon any breach: written notice is
+delivered; the breaching party has 90 days to cure; if cured, no termination
+occurs. Automatic termination applies only to willful repeated violations where
+the same breach is re-committed within 12 months.
+
+12.2 Effect of Termination
+
+Cease all distribution and Network Use; complete all pending distributions;
+retain records for 7 years.
+
+12.3 Reinstatement
+
+Rights reinstated upon curing all violations and providing written notice.
+
+
+13. ACCEPTANCE
+
+By copying, distributing, modifying, or using the Program in any way, each
+licensee accepts all terms of this License.
+
+
+14. SEVERABILITY
+
+Invalid provisions are reformed to minimum extent necessary. Section 2.7
+governs invalidity of open-source provisions.
+
+
+15. FUTURE VERSIONS
+
+You may distribute the Program under any CHL version published by the
+maintainers.
+
+
+16. GOVERNING LAW
+
+Governed by the laws of the Monetizing Party's domicile. Arbitration may be
+seated in any mutually agreed jurisdiction. CISG does not apply.
+
+
+───────────────────────────────────────────────────────────────────────────────
+END OF TERMS AND CONDITIONS
+───────────────────────────────────────────────────────────────────────────────</div>
+    <button class="expand-btn" id="expandBtn" onclick="toggleExpand()">⤢ Expand full text</button>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section id="downloads">
+  <div class="section-inner">
+    <p class="section-label">§ Downloads</p>
+    <h2>Get the files for your project</h2>
+    <p style="max-width:640px; font-style:italic; color:#555;">Both files go in the root of your repository. Fill in the bracketed placeholders in CHL-COMPLIANCE.json with your project details.</p>
+
+    <div class="download-grid">
+      <div class="download-card">
+        <div class="download-card-icon">TXT</div>
+        <h3>LICENSE</h3>
+        <p>The full CHL v1.3 legal text, ready to drop into your repository root. Replace <code style="font-family:monospace;font-size:0.85em;">[YEAR]</code> and <code style="font-family:monospace;font-size:0.85em;">[ORIGINAL AUTHOR]</code> at the top.</p>
+        <button class="btn-download" onclick="downloadLicense()">⬇ Download LICENSE</button>
+      </div>
+      <div class="download-card">
+        <div class="download-card-icon">JSON</div>
+        <h3>CHL-COMPLIANCE.json</h3>
+        <p>The single metadata file that satisfies all compliance requirements. Contains contributor registry, opt-out tracking, revenue records, and safe harbor search documentation.</p>
+        <button class="btn-download" onclick="downloadCompliance()">⬇ Download CHL-COMPLIANCE.json</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- README BADGES -->
+<section id="readme" class="badge-section">
+  <div class="section-inner">
+    <p class="section-label">§ README Badges</p>
+    <h2>Add a badge to your README</h2>
+    <p>Copy any of the markdown snippets below into your README.md to display a license badge that links back to this page.</p>
+
+    <!-- Badge 1: Standard green -->
+    <div class="badge-row" style="margin-top:2.5rem;">
+      <p class="badge-row-label">Standard — Green</p>
+      <div class="badge-preview">
+        <div class="badge-img"><span class="badge-left">license</span><span class="badge-right">CHL v1.3</span></div>
+      </div>
+      <div class="code-block" id="badge1">[![License: CHL v1.3](https://img.shields.io/badge/license-CHL%20v1.3-2d6a4f?style=flat-square)](https://kiwiongit.github.io/Vapour/license)
+<button class="copy-btn" onclick="copyCode('badge1', this)">Copy</button></div>
+    </div>
+
+    <!-- Badge 2: Gold -->
+    <div class="badge-row">
+      <p class="badge-row-label">Heritage Gold</p>
+      <div class="badge-preview">
+        <div class="badge-img"><span class="badge-left">license</span><span class="badge-right-gold">CHL v1.3</span></div>
+      </div>
+      <div class="code-block" id="badge2">[![License: CHL v1.3](https://img.shields.io/badge/license-CHL%20v1.3-b07d2e?style=flat-square&labelColor=0f1217)](https://kiwiongit.github.io/Vapour/license)
+<button class="copy-btn" onclick="copyCode('badge2', this)">Copy</button></div>
+    </div>
+
+    <!-- Badge 3: Flat with heritage chain note -->
+    <div class="badge-row">
+      <p class="badge-row-label">With Heritage Chain note</p>
+      <div class="badge-preview">
+        <div class="badge-img"><span class="badge-left">license</span><span class="badge-right">CHL v1.3 · Heritage Chain</span></div>
+      </div>
+      <div class="code-block" id="badge3">[![License: CHL v1.3](https://img.shields.io/badge/license-CHL%20v1.3%20%C2%B7%20Heritage%20Chain-2d6a4f?style=flat)](https://kiwiongit.github.io/Vapour/license)
+<button class="copy-btn" onclick="copyCode('badge3', this)">Copy</button></div>
+    </div>
+
+    <!-- Full README block -->
+    <div class="badge-row">
+      <p class="badge-row-label">Full README license section (recommended)</p>
+      <div class="code-block" id="badge4">## License
+
+[![License: CHL v1.3](https://img.shields.io/badge/license-CHL%20v1.3-2d6a4f?style=flat-square)](https://kiwiongit.github.io/Vapour/license)
+
+This project is licensed under the **[Contributive Heritage License (CHL) v1.3](https://kiwiongit.github.io/Vapour/license)**.
+
+- ✅ Free to use, modify, and distribute
+- ✅ Must remain open source (copyleft)
+- ✅ Network/SaaS deployment requires source availability
+- 💸 Commercial forks share 1% of net revenue upstream
+- 🙋 Revenue sharing is opt-in for contributors
+- 🌱 Substantial fork improvements can be registered for downstream royalties
+
+See [`LICENSE`](./LICENSE) and [`CHL-COMPLIANCE.json`](./CHL-COMPLIANCE.json) for full details.
+<button class="copy-btn" onclick="copyCode('badge4', this)">Copy</button></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div style="color: #888; margin-bottom:0.3rem;">Contributive Heritage License v1.3</div>
+      <div>SPDX-License-Identifier: LicenseRef-CHL-1.3</div>
+      <div>Built on <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a></div>
+    </div>
+    <div style="text-align:right;">
+      <div><a href="https://github.com/KiwiOnGit/Vapour">github.com/KiwiOnGit/Vapour</a></div>
+      <div style="margin-top:0.3rem; color:#444;">This website is itself licensed under CHL v1.3.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const LICENSE_TEXT = `CONTRIBUTIVE HERITAGE LICENSE
+(CHL)
+
+Version 1.3
+
+Copyright (C) [YEAR] [ORIGINAL AUTHOR]
+
+Everyone is permitted to copy and distribute verbatim copies of this license
+document, but changing it is not allowed.
+
+SPDX-License-Identifier: LicenseRef-CHL-1.3
+
+────────────────────────────────────────────────────────────────────────────────
+PREAMBLE
+────────────────────────────────────────────────────────────────────────────────
+
+This Contributive Heritage License ("CHL") v1.3 builds on the GNU Affero
+General Public License Version 3 (AGPL-3.0) and adds a heritage revenue-
+sharing mechanism so that every project and contributor in the Heritage Chain
+above a commercializing fork receives a proportional share of Revenue generated
+downstream.
+
+Version 1.3 addresses the following concerns raised about prior versions:
+
+  Compliance burden: Tiered thresholds, a single merged metadata file, and
+  documented safe-harbor procedures replace the prior multi-file,
+  unlimited-effort search obligation.
+
+  Adoption friction: Revenue sharing is calculated on Net Revenue rather than
+  gross revenue, with a de minimis threshold and a cure-before-termination rule
+  replacing automatic forfeiture.
+
+  Attribution difficulty: A safe-harbor apportionment method is available for
+  bundled products; subsidiary liability is capped and scoped.
+
+  Legal rigidity: Section 2 (Open Source Obligation) is severable with a
+  specified fallback; international dispute resolution options are expanded.
+
+  Downstream incentive gap: Forks that make Substantial Improvements may
+  register as Upstream Contributors, becoming eligible to receive revenue shares
+  from their own downstream Monetizing Parties.
+
+The Heritage Chain is modelled as a tree. The Root Project owes nothing to
+anyone. All payment flows UPWARD toward the root, not downward. Participation
+in revenue sharing is voluntary; contributors may opt out at any time.
+
+────────────────────────────────────────────────────────────────────────────────
+TERMS AND CONDITIONS
+────────────────────────────────────────────────────────────────────────────────
+
+0. DEFINITIONS
+
+"This License" means CHL v1.3, incorporating AGPL-3.0 by reference plus the
+provisions herein.
+
+"The Program" means any copyrightable work licensed under this License.
+
+"You" means each licensee.
+
+"Root Project" means the original Program at the topmost level of the Heritage
+Chain. The Root Project has no upstream payment obligations.
+
+"Upstream Project" means any ancestor in the Heritage Chain above the current work.
+
+"Heritage Chain" means the Root Project and all identifiable Upstream Projects
+forming a continuous lineage of derivation.
+
+"Verified Contributor" means any individual or organization who has made
+substantive contributions to the Root Project or any Upstream Project, as
+evidenced by commit history, copyright notices, or explicit attribution.
+
+"Substantial Improvement" means an addition to a Derivative Work that (a) adds
+materially new functionality not present in any Upstream Project, (b) comprises
+at least five percent (5%) of the codebase by meaningful lines of code, or (c)
+is designated as a Substantial Improvement by written agreement of existing
+Accepting Contributors in the Heritage Chain. Cosmetic changes, reformatting,
+and dependency updates do not qualify.
+
+"Registered Fork Contributor" means the author of a Derivative Work who has
+(a) made a Substantial Improvement and (b) registered under Section 3.7.
+
+"Monetizing Party" means any licensee who generates Revenue from the Program
+or a Derivative Work.
+
+"Net Revenue" means gross receipts attributable to the Program or Derivative
+Work, less: (a) documented third-party payment-processing fees actually paid;
+(b) sales taxes, VAT, and equivalent taxes collected and remitted to government
+authorities; (c) documented refunds and chargebacks. No other deductions are
+permitted.
+
+"Revenue" means Net Revenue as defined above.
+
+"Attributable Revenue" means Revenue determined to be attributable to the
+Program or Derivative Work under Section 3.5.
+
+"Commercial Use" means any use resulting in Revenue, including Network Use.
+
+"Derivative Work" means any modification, enhancement, fork, or derivative of
+the Program.
+
+"Network Use" means making the Program or Derivative Work available to third
+parties over a computer network, including SaaS, PaaS, API, and hosted
+deployments.
+
+"Corresponding Source" means all source code needed to generate, install, and
+run the Program or Derivative Work, including build scripts and server-side
+application code used in Network Use.
+
+"Accepting Contributor" means a Verified Contributor or Registered Fork
+Contributor who has provided explicit written acceptance per Section 4.5 and
+has not filed an Opt-Out Declaration under Section 4.6.
+
+"Opt-Out Declaration" means a written notice filed under Section 4.6.
+
+"De Minimis Threshold" means five hundred US dollars (USD $500) of Attributable
+Revenue in a calendar quarter.
+
+"CHL Compliance File" means the CHL-COMPLIANCE.json file described in Section 6.1.
+
+
+1. AGPL-3.0 FOUNDATION
+
+All provisions of AGPL-3.0 are incorporated herein by reference and apply in
+full, including: source code availability; rights to modify and create
+Derivative Works; copyleft; network interaction clause; warranty disclaimers;
+patent provisions; and termination conditions.
+
+
+2. OPEN SOURCE REQUIREMENT
+
+2.1 Absolute Open Source Obligation
+The Program and all Derivative Works must remain open source under CHL at all
+times. This obligation cannot be waived by any instrument.
+
+2.2 Network Services Are Distribution
+Deploying the Program for Network Use constitutes "distribution" and triggers
+all source availability, licensing, and revenue-sharing obligations.
+
+2.3 No Dual Licensing
+You may not offer proprietary or non-CHL versions of the Program or Derivative
+Works. Once released under CHL, all future versions must remain under CHL.
+
+2.4 No Technological Restrictions
+You may not impose DRM, license-key enforcement, obfuscation, or any technical
+measure that restricts users from exercising granted rights.
+
+2.5 Employment Agreements and EULAs — Scope Clarification
+This License renders unenforceable only provisions of other agreements that
+directly restrict exercise of rights expressly granted by this License.
+
+2.6 Anti-Circumvention
+You may not use corporate structures, subsidiaries, copyright assignment, or
+any other legal mechanism to circumvent the obligations of this License.
+
+2.7 Severability of Open Source Obligation
+If a court holds Section 2 invalid in a particular jurisdiction: (a) You may
+continue to use the Program under AGPL-3.0 alone, but (b) all revenue-sharing
+rights and obligations are suspended in that jurisdiction until a valid
+open-source requirement can be enforced.
+
+2.8 Violation Consequences
+Violation of Section 2 triggers the cure period under Section 12.1.
+
+
+3. REVENUE-SHARING MECHANISM
+
+3.1 Mandatory Revenue Sharing — Pay Upward
+When a Monetizing Party's Attributable Revenue exceeds the De Minimis Threshold
+in a calendar quarter, they must distribute a revenue share to all Accepting
+Contributors at every level above them in the Heritage Chain. THE ROOT PROJECT
+OWES NO REVENUE SHARES TO ANYONE.
+
+3.2 Downstream Forks Excluded — Except Registered Fork Contributors
+A Monetizing Party does not pay revenue shares to any project or contributor
+below them in the Heritage Chain, except Registered Fork Contributors.
+
+3.3 Default Sharing Percentage
+ONE PERCENT (1%) of Attributable Revenue per quarter, unless modified by mutual
+written agreement of all Accepting Contributors.
+
+3.4 Distribution Formula
+Individual Share = (Attributable Revenue x 1%) / (Total Accepting Contributors
+above this project in the Heritage Chain)
+
+3.5 Attribution of Revenue for Bundled Products
+Method A — Direct Attribution.
+Method B — Safe Harbor Apportionment (lines-of-code ratio).
+Method C — Negotiated Rate (supermajority agreement, annual review).
+
+3.6 Subsidiary and Affiliate Revenue
+Included only if the subsidiary directly uses the Program and the Monetizing
+Party controls or consolidates that subsidiary's financial statements.
+
+3.7 Registered Fork Contributor
+A contributor with a Substantial Improvement may register by: (a) submitting
+a written registration to the Heritage Chain Registry; (b) providing acceptance
+per Section 4.5; and (c) obtaining confirmation from an existing Accepting
+Contributor or by uncontested publication within 60 days.
+
+3.8 Distribution Schedule
+Quarterly, within 45 days of each quarter close in which threshold is met.
+
+3.9 Record Keeping
+Complete, accurate records for 7 years; available for audit within 30 days.
+
+
+4. OPT-OUT, INDIVIDUAL FORFEITURE, AND ACCEPTANCE
+
+4.1 Voluntary Participation
+Participation in revenue sharing is entirely voluntary. Any Verified Contributor
+may file an Opt-Out Declaration at any time.
+
+4.2 Opt-Out Does Not Break the Chain
+An opted-out contributor's position is skipped for revenue-sharing purposes
+only. All other obligations continue unchanged.
+
+4.3 No All-or-Nothing Rule
+THIS LICENSE CONTAINS NO ALL-OR-NOTHING PROVISION. Non-acceptance by any
+contributor affects only their own share. No single contributor can block
+distributions owed to others.
+
+4.4 Default Status
+A contributor who has neither accepted nor opted out is "non-participating"
+and receives no distributions.
+
+4.5 Acceptance Mechanism
+In writing with verifiable timestamp; referencing Program name and "CHL v1.3";
+retained by Monetizing Party; available to Accepting Contributors upon request.
+
+4.6 Opt-Out Declaration
+Written declaration identifying contributor, Program(s), scope, and duration.
+Revocation takes effect the quarter following receipt of written notice.
+
+
+5. HERITAGE CHAIN TREE
+
+5.1 Tree Model
+Root: Owes nothing. Receives shares subject to any filed Opt-Out Declaration.
+Branches: Each pays all Accepting Contributors above it up to and including Root.
+Registered Fork Contributors: Receive shares from Monetizing Parties at or
+below their level.
+
+5.2 Multiple Upstream Projects
+Where a Derivative Work merges multiple Upstream Projects, all Accepting
+Contributors across all merged branches are included.
+
+
+6. COMPLIANCE
+
+6.1 Single Compliance File (CHL-COMPLIANCE.json)
+Every distribution must include CHL-COMPLIANCE.json at the project root.
+
+6.2 Per-File Notice
+SPDX-License-Identifier: LicenseRef-CHL-1.3
+Copyright (C) [YEAR] [AUTHOR]
+Source: [URL]
+
+6.3 Safe Harbor Search Procedure
+Obligation satisfied by documenting: (a) commit log query; (b) contributor
+outreach with 30-day retry; (c) 60-day public notice in project community
+channel; (d) documentation in CHL-COMPLIANCE.json.
+
+6.4 Automatic Tooling
+Maintainers shall endeavor to provide automated tooling. Its use creates a
+rebuttable presumption of compliance.
+
+
+7. DISPUTE RESOLUTION
+
+7.1 Heritage Chain Registry — public registry containing CHL-COMPLIANCE.json data.
+
+7.2 Notification — notify all contributors within 30 days of initiating
+Commercial Use.
+
+7.3 Disputes — (1) negotiation 30 days; (2) mediation; (3) binding arbitration
+(JAMS / ICC / equivalent; NY Convention enforcement).
+
+
+8. MODIFICATION AND DERIVATIVE WORKS
+
+8.1 All Derivative Works must be licensed under CHL v1.3 or later.
+8.2 Distribution requires: full CHL text or URL; copyright notices; updated
+CHL-COMPLIANCE.json; notice of modifications.
+8.3 You may not remove any Upstream Project from the Heritage Chain.
+
+
+9. PATENT GRANT
+
+Each contributor grants a perpetual, worldwide, non-exclusive, royalty-free,
+irrevocable patent license for patent claims necessarily infringed by their
+contribution. Patent litigation against the Program terminates this grant.
+
+
+10. NO ADDITIONAL RESTRICTIONS
+
+You may not impose additional restrictions on the exercise of rights granted
+by this License.
+
+
+11. WARRANTIES AND DISCLAIMERS
+
+THE PROGRAM IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND. IN NO EVENT
+SHALL ANY CONTRIBUTOR BE LIABLE FOR ANY CLAIM OR DAMAGES ARISING FROM THE
+PROGRAM OR THIS LICENSE.
+
+
+12. TERMINATION — CURE BEFORE TERMINATION
+
+12.1 Rights do NOT terminate automatically. Upon breach: written notice;
+90 days to cure; if cured, no termination. Automatic termination applies only
+to willful repeated violations re-committed within 12 months.
+
+12.2 Upon termination: cease all distribution and Network Use; complete all
+pending revenue distributions; retain records 7 years.
+
+12.3 Rights reinstated upon curing all violations with written confirmation.
+
+
+13. ACCEPTANCE
+
+By copying, distributing, modifying, deploying for Network Use, or otherwise
+using the Program, each licensee accepts all terms of this License.
+
+
+14. SEVERABILITY
+
+Invalid provisions reformed to minimum necessary extent. Section 2.7 governs
+open-source provision invalidity.
+
+
+15. FUTURE VERSIONS
+
+You may distribute the Program under any CHL version published by the
+maintainers.
+
+
+16. GOVERNING LAW
+
+Governed by the laws of the Monetizing Party's domicile. Arbitration may be
+seated in any mutually agreed jurisdiction. CISG does not apply.
+
+
+────────────────────────────────────────────────────────────────────────────────
+END OF TERMS AND CONDITIONS
+────────────────────────────────────────────────────────────────────────────────`;
+
+const COMPLIANCE_TEXT = `{
+  "$schema": "https://contributiveheritage.org/schemas/chl-compliance-1.3.json",
+  "chl_version": "1.3",
+  "generated": "YYYY-MM-DD",
+  "program": {
+    "name": "[Program Name]",
+    "description": "[Brief description]",
+    "repository": "https://github.com/[owner]/[repo]",
+    "spdx_id": "LicenseRef-CHL-1.3"
+  },
+  "root_project": {
+    "name": "[Root Project Name]",
+    "repository": "https://github.com/[owner]/[root-repo]",
+    "note": "Root Project — owes no upstream payments. All revenue-sharing payments from downstream forks flow upward to this project."
+  },
+  "monetizing_party": null,
+  "heritage_chain": [
+    {
+      "level": 0,
+      "role": "root",
+      "project_name": "[Root Project Name]",
+      "repository": "https://github.com/[owner]/[root-repo]",
+      "derived_from": null,
+      "contributors": [
+        {
+          "name": "[Contributor Name]",
+          "contact": "[email or profile URL]",
+          "verification_method": "commit_history",
+          "verification_evidence": "[commit hash or range]",
+          "status": "accepting",
+          "acceptance_date": "YYYY-MM-DD",
+          "opt_out": false
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "role": "upstream",
+      "project_name": "[Upstream Fork Name]",
+      "repository": "https://github.com/[owner]/[upstream-repo]",
+      "derived_from": "[Root Project Name]",
+      "contributors": [
+        {
+          "name": "[Contributor Name]",
+          "contact": "[email or profile URL]",
+          "verification_method": "commit_history",
+          "verification_evidence": "[commit hash or range]",
+          "status": "opted_out",
+          "acceptance_date": null,
+          "opt_out": true,
+          "opt_out_date": "YYYY-MM-DD",
+          "opt_out_scope": ["receive", "impose"],
+          "opt_out_duration": "until_revoked_in_writing"
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "role": "this_project",
+      "project_name": "[This Project Name]",
+      "repository": "https://github.com/[owner]/[this-repo]",
+      "derived_from": "[Upstream Fork Name]",
+      "note": "Monetizing Party. Does not receive shares from its own project.",
+      "contributors": [
+        {
+          "name": "[Contributor Name]",
+          "contact": "[email or profile URL]",
+          "verification_method": "commit_history",
+          "verification_evidence": "[commit hash or range]",
+          "status": "accepting",
+          "acceptance_date": "YYYY-MM-DD",
+          "opt_out": false
+        }
+      ]
+    }
+  ],
+  "registered_fork_contributors": [],
+  "distribution_summary": null,
+  "safe_harbor_search": {
+    "completed": false,
+    "steps": {
+      "a_commit_log_query": {
+        "done": false,
+        "platforms_checked": ["github"],
+        "date": "YYYY-MM-DD",
+        "notes": ""
+      },
+      "b_contributor_outreach": {
+        "done": false,
+        "initial_contact_date": "YYYY-MM-DD",
+        "retry_30_day_date": "YYYY-MM-DD",
+        "notes": ""
+      },
+      "c_public_notice": {
+        "done": false,
+        "channel": "[mailing list URL / issue tracker URL]",
+        "posted_date": "YYYY-MM-DD",
+        "sixty_day_expiry": "YYYY-MM-DD",
+        "notes": ""
+      },
+      "d_documented_in_this_file": true
+    }
+  },
+  "network_use": {
+    "deployed": false,
+    "corresponding_source_url": "https://github.com/[owner]/[repo]",
+    "note": "Update to true and provide source URL if the Program is deployed as a hosted service, SaaS, or API."
+  }
+}`;
+
+function downloadLicense() {
+  const blob = new Blob([LICENSE_TEXT], { type: 'text/plain' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'LICENSE';
+  a.click();
+}
+
+function downloadCompliance() {
+  const blob = new Blob([COMPLIANCE_TEXT], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'CHL-COMPLIANCE.json';
+  a.click();
+}
+
+function toggleExpand() {
+  const el = document.getElementById('licenseText');
+  const btn = document.getElementById('expandBtn');
+  if (el.style.maxHeight === 'none') {
+    el.style.maxHeight = '680px';
+    btn.textContent = '⤢ Expand full text';
+  } else {
+    el.style.maxHeight = 'none';
+    btn.textContent = '⤡ Collapse';
+  }
+}
+
+function copyCode(id, btn) {
+  const el = document.getElementById(id);
+  // Get text content without the button text
+  const text = el.childNodes[0].textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+</script>
+</body>
+</html>
